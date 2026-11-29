@@ -1,0 +1,838 @@
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import {
+  Phone,
+  MessageCircle,
+  Star,
+  CheckCircle2,
+  Calendar,
+  Users,
+  BookOpen,
+  Award,
+  MapPin,
+  Clock,
+  ArrowRight,
+  Sparkles,
+  ShieldCheck,
+  GraduationCap,
+  Navigation,
+  ChevronDown,
+  Trophy,
+  FileText,
+} from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const COURSE_PRESETS = {
+  boards: [
+    {
+      title: 'Class 9th & 10th Foundation',
+      tag: 'CBSE & Haryana Board',
+      seats: '5 Seats Left',
+      schedule: 'Mon – Sat • 4:00 PM – 6:00 PM',
+      highlights: [
+        'Complete NCERT + Exemplar Line-by-Line Mastery',
+        'Weekly Chapter-Wise Subjective & MCQ Tests',
+        'Handwritten Revision Notes & Daily Doubt Desk',
+      ],
+    },
+    {
+      title: 'Class 11th & 12th Science & Maths',
+      tag: 'Board + CUET Focused',
+      seats: '4 Seats Left',
+      schedule: 'Mon – Sat • 5:30 PM – 7:30 PM',
+      highlights: [
+        'Physics, Chemistry & Mathematics Concept Deep-Dive',
+        '10-Year Board PYQ & Case-Study Practice Drills',
+        'Monthly Parent-Teacher Scorecard Review',
+      ],
+    },
+    {
+      title: 'Pre-Board & Rank Booster Batch',
+      tag: 'Fast-Track Revision',
+      seats: '6 Seats Left',
+      schedule: 'Weekend + Daily Practice',
+      highlights: [
+        'Full Syllabus Revision & Answer-Writing Strategy',
+        '3-Hour Exam Hall Mock Paper Simulations',
+        '1-on-1 Weak Topic Mentoring Before Finals',
+      ],
+    },
+  ],
+  jeeneet: [
+    {
+      title: '2-Year Integrated IIT-JEE / NEET',
+      tag: 'For Class 11 Moving Students',
+      seats: '4 Seats Left',
+      schedule: 'Morning / Evening Batches',
+      highlights: [
+        'NCERT Mastery + Ranker Problem Modules',
+        'Bi-Weekly All-India Pattern CBT & OMR Tests',
+        'Dedicated Daily Faculty Doubt Counters',
+      ],
+    },
+    {
+      title: '1-Year Target / Dropper Batch',
+      tag: 'For Class 12 & Repeaters',
+      seats: '3 Seats Left',
+      schedule: 'Mon – Sat • 9:00 AM – 1:30 PM',
+      highlights: [
+        'High-Yield Rank Booster Curriculum',
+        'Error-Log Analysis After Every Mock Test',
+        'Strictly Capped Batch Size (Max 30 Students)',
+      ],
+    },
+    {
+      title: 'Class 9th & 10th Early Olympiad',
+      tag: 'NTSE • IMO • NSO • Foundation',
+      seats: '6 Seats Left',
+      schedule: 'Evening • 4:30 PM – 6:30 PM',
+      highlights: [
+        'Strong Analytical & Numerical Base Early On',
+        'School Boards + Competitive Edge Together',
+        'Scholarship Cum Admission Test Eligible',
+      ],
+    },
+  ],
+  govt: [
+    {
+      title: 'SSC CGL / CHSL / CPO Target Batch',
+      tag: 'Tier-I + Tier-II Complete',
+      seats: '5 Seats Left',
+      schedule: 'Morning & Afternoon Slots',
+      highlights: [
+        'Quant, Reasoning, English & GS Complete Mastery',
+        'Speed-Math & Calculation Shortcut Workshops',
+        '100+ Full-Length TCS Pattern Mock Tests',
+      ],
+    },
+    {
+      title: 'Banking (IBPS PO / Clerk / SBI)',
+      tag: 'Prelims + Mains + Interview',
+      seats: '4 Seats Left',
+      schedule: 'Mon – Sat • 10:00 AM – 1:00 PM',
+      highlights: [
+        'Daily Editorial & Data Interpretation Drills',
+        'Sectional Speed Tests with Live Paper Analysis',
+        'Updated Monthly Banking Awareness Compendiums',
+      ],
+    },
+    {
+      title: 'Delhi Police / CTET / State Exams',
+      tag: 'Special Selection Batch',
+      seats: '6 Seats Left',
+      schedule: 'Flexible Batch Timings',
+      highlights: [
+        'Focused Syllabus Coverage in 4 Months',
+        'Previous 5-Year Exam Paper Dissection',
+        'Physical & Document Verification Guidance',
+      ],
+    },
+  ],
+};
+
+const TOPPERS_PRESETS = {
+  boards: [
+    { name: 'Aarav Chaudhary', score: '98.4%', exam: 'Class 12 CBSE Science', badge: 'District Topper' },
+    { name: 'Ananya Sharma', score: '97.8%', exam: 'Class 10 Board Maths', badge: '100/100 in Maths' },
+    { name: 'Rohan Sehrawat', score: '96.2%', exam: 'Class 12 PCM + CUET', badge: '99.4%ile CUET' },
+    { name: 'Priya Bansal', score: '95.6%', exam: 'Class 10 CBSE Boards', badge: 'School Rank 1' },
+  ],
+  jeeneet: [
+    { name: 'Kartikeya Verma', score: '99.42%ile', exam: 'JEE Main Session 1', badge: '99.8%ile Physics' },
+    { name: 'Sneha Yadav', score: '685 / 720', exam: 'NEET UG Qualifier', badge: '355/360 Biology' },
+    { name: 'Devansh Gupta', score: '98.91%ile', exam: 'JEE Main + Advanced', badge: 'Top 1% National' },
+    { name: 'Mehak Khan', score: '672 / 720', exam: 'NEET Target Batch', badge: 'Govt Medical Seat' },
+  ],
+  govt: [
+    { name: 'Vikram Singh', score: 'AIR 142', exam: 'SSC CGL Selected', badge: 'ASO Ministry' },
+    { name: 'Neha Kumari', score: 'Selected', exam: 'IBPS PO Final Merit', badge: '1st Attempt' },
+    { name: 'Deepak Sharma', score: '168 / 200', exam: 'SSC CHSL Tier-I', badge: 'Quant 50/50' },
+    { name: 'Pooja Rani', score: '124 / 150', exam: 'CTET Paper I & II', badge: 'Qualified' },
+  ],
+};
+
+const FAQS = [
+  {
+    q: 'Are the 3-day demo classes completely free before admission?',
+    a: 'Yes. Students can attend 3 full regular classes, interact with faculty, inspect our printed study material, and talk to existing batch students with zero registration fee or obligation.',
+  },
+  {
+    q: 'What is the maximum batch size in one classroom?',
+    a: 'We strictly cap every batch at 25–30 students so teachers can check notebooks personally, track test performance, and clear individual doubts daily.',
+  },
+  {
+    q: 'What happens if a student misses a class due to school exams or illness?',
+    a: 'We arrange dedicated 1-on-1 backup revision slots with the subject teacher along with printed class notes so no topic is ever left incomplete.',
+  },
+  {
+    q: 'Are monthly or easy installment fee options available?',
+    a: 'Yes, parents can opt for flexible installment plans as well as merit-based fee scholarships based on previous board marks or our diagnostic test.',
+  },
+];
+
+export default function App() {
+  const rootRef = useRef(null);
+  const [openFaq, setOpenFaq] = useState(0);
+
+  // 1. Keep exact URL query parameter compatibility unchanged
+  const config = useMemo(() => {
+    const params = new URLSearchParams(window.location.search);
+    const typeParam = (params.get('type') || 'boards').toLowerCase();
+    const rawPhone = params.get('phone') || '919876543210';
+    return {
+      name: params.get('name') || 'Imperial Education Hub',
+      city: params.get('city') || 'Palwal',
+      course: params.get('course') || 'Class 10th & 12th Maths, Science & Foundation',
+      rating: params.get('rating') || '4.9',
+      reviews: params.get('reviews') || '120+',
+      address: params.get('address') || '343, Old GT Rd, Housing Board Colony, Palwal',
+      phone: rawPhone.replace(/[^0-9]/g, ''),
+      type: COURSE_PRESETS[typeParam] ? typeParam : 'boards',
+    };
+  }, []);
+
+  useEffect(() => {
+    document.title = `${config.name} | Top ${config.course} Coaching in ${config.city}`;
+  }, [config]);
+
+  // 2. GSAP Entrance & Scroll-Triggered Animations
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-animate', {
+        y: 26,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.1,
+        ease: 'power3.out',
+      });
+
+      gsap.utils.toArray('.reveal-section').forEach((section) => {
+        gsap.from(section, {
+          y: 32,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  // 3. Lead Form & Direct Action Handlers
+  const [studentName, setStudentName] = useState('');
+  const [studentClass, setStudentClass] = useState('');
+  const [selectedBatch, setSelectedBatch] = useState(COURSE_PRESETS[config.type][0].title);
+
+  const openWhatsApp = (customText) => {
+    const text =
+      customText ||
+      `Hi ${config.name} team! I visited your website and want to book a FREE 3-Day Demo Class & check batch timings for ${config.course} in ${config.city}.`;
+    window.open(`https://wa.me/${config.phone}?text=${encodeURIComponent(text)}`, '_blank');
+  };
+
+  const handleCall = () => {
+    window.location.href = `tel:+${config.phone}`;
+  };
+
+  const mapQuery = encodeURIComponent(`${config.name}, ${config.address}`);
+  const googleMapsDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+  const googleMapsEmbedUrl = `https://maps.google.com/maps?q=${mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    const msg = `Hi ${config.name}! 👋\n• Student Name: ${studentName || 'Interested Student'}\n• Current Class/Exam: ${studentClass || 'Not specified'}\n• Interested Batch: ${selectedBatch}\n\nPlease share fee structure & free 3-day demo slot in ${config.city}.`;
+    openWhatsApp(msg);
+  };
+
+  const batches = COURSE_PRESETS[config.type];
+  const toppers = TOPPERS_PRESETS[config.type];
+
+  return (
+    <div
+      ref={rootRef}
+      className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased selection:bg-amber-200 selection:text-slate-900 pb-20 md:pb-0 scroll-smooth"
+    >
+      {/* 1. Top Admission Urgency Ribbon */}
+      <div className="bg-slate-950 text-white text-xs sm:text-sm py-2.5 px-4 text-center border-b border-slate-800">
+        <div className="max-w-6xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+          </span>
+          <span className="font-bold text-amber-400">ADMISSIONS OPEN 2026–27:</span>
+          <span className="text-slate-200">
+            Book a <strong className="text-white underline decoration-amber-400">3-Day Free Demo Class</strong> at {config.name}, {config.city}
+          </span>
+        </div>
+      </div>
+
+      {/* 2. Sticky Glass Navbar */}
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+          <a href="#" className="flex items-center gap-3 min-w-0">
+            <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-blue-950 text-white flex items-center justify-center shadow-sm shrink-0">
+              <GraduationCap className="h-6 w-6 text-amber-400" />
+            </div>
+            <div className="truncate">
+              <span className="font-extrabold text-base sm:text-xl tracking-tight text-slate-900 block leading-tight truncate">
+                {config.name}
+              </span>
+              <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
+                <MapPin className="h-3 w-3 text-amber-600 shrink-0" /> {config.city}
+              </span>
+            </div>
+          </a>
+
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+            <a href="#results" className="hover:text-blue-900 transition-colors">Results</a>
+            <a href="#batches" className="hover:text-blue-900 transition-colors">Batches</a>
+            <a href="#why-us" className="hover:text-blue-900 transition-colors">Methodology</a>
+            <a href="#faq" className="hover:text-blue-900 transition-colors">FAQs</a>
+            <a href="#location" className="hover:text-blue-900 transition-colors">Campus Map</a>
+          </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={handleCall}
+              className="hidden sm:inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 transition-all cursor-pointer"
+            >
+              <Phone className="h-4 w-4 text-blue-900" />
+              <span>Call Now</span>
+            </button>
+
+            <button
+              onClick={() => openWhatsApp()}
+              className="inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-700 active:scale-[0.98] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>Book Demo</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* 3. Asymmetric Split Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/80 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="hero-animate inline-flex items-center gap-2.5 bg-amber-50 border border-amber-200/90 px-3.5 py-1.5 rounded-full shadow-2xs">
+              <div className="flex items-center text-amber-500">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                ))}
+              </div>
+              <span className="text-xs sm:text-sm font-bold text-slate-800">
+                {config.rating}/5 Rated ({config.reviews} Google Reviews in {config.city})
+              </span>
+            </div>
+
+            <h1 className="hero-animate text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold tracking-tight text-slate-950 leading-[1.12]">
+              Result-Oriented{' '}
+              <span className="text-blue-900 underline decoration-amber-400 decoration-4 underline-offset-4">
+                {config.course}
+              </span>{' '}
+              in {config.city}
+            </h1>
+
+            <p className="hero-animate text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              Join <strong className="text-slate-900">{config.name}</strong> for disciplined small-batch mentorship, printed exam modules, and weekly OMR mock tests. Attend <strong className="text-slate-900">3 Free Trial Classes</strong> before you enroll.
+            </p>
+
+            {/* Primary Conversion Actions */}
+            <div className="hero-animate flex flex-wrap gap-3 pt-1">
+              <button
+                onClick={() => openWhatsApp()}
+                className="inline-flex items-center justify-center gap-2.5 bg-green-600 hover:bg-green-700 text-white font-bold text-sm sm:text-base px-6 py-4 rounded-xl shadow-lg shadow-green-600/20 hover:-translate-y-0.5 transition-all cursor-pointer"
+              >
+                <MessageCircle className="h-5 w-5" />
+                <span>Book Free Demo on WhatsApp</span>
+              </button>
+
+              <button
+                onClick={handleCall}
+                className="inline-flex items-center justify-center gap-2 bg-blue-950 hover:bg-blue-900 text-white font-bold text-sm sm:text-base px-5 py-4 rounded-xl shadow-md hover:-translate-y-0.5 transition-all cursor-pointer"
+              >
+                <Phone className="h-4 w-4 text-amber-400" />
+                <span>Call Counselor</span>
+              </button>
+
+              <a
+                href="#location"
+                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm sm:text-base px-5 py-4 rounded-xl border border-slate-300 shadow-2xs transition-all"
+              >
+                <Navigation className="h-4 w-4 text-blue-900" />
+                <span>Visit Campus</span>
+              </a>
+            </div>
+
+            {/* Trust Micro-Metrics */}
+            <div className="hero-animate grid grid-cols-3 gap-4 pt-5 border-t border-slate-200/90 max-w-lg">
+              <div>
+                <p className="text-xl sm:text-2xl font-extrabold text-blue-950">Max 30</p>
+                <p className="text-xs text-slate-500 font-medium">Students Per Batch</p>
+              </div>
+              <div>
+                <p className="text-xl sm:text-2xl font-extrabold text-blue-950">94%+</p>
+                <p className="text-xs text-slate-500 font-medium">Qualification Rate</p>
+              </div>
+              <div>
+                <p className="text-xl sm:text-2xl font-extrabold text-blue-950">Daily</p>
+                <p className="text-xs text-slate-500 font-medium">1-on-1 Doubt Desk</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Instant Demo & Fee Brochure Card */}
+          <div className="hero-animate lg:col-span-5">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-slate-900/5 p-6 sm:p-8 relative">
+              <div className="absolute -top-3.5 right-6 bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-xs">
+                Free 3-Day Trial • 2026–27
+              </div>
+
+              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                Get Fee Structure & Demo Slot
+              </h2>
+              <p className="text-sm text-slate-500 mt-1">
+                Receive instant batch timings & brochure on WhatsApp.
+              </p>
+
+              <form onSubmit={handleFormSubmit} className="mt-5 space-y-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Student Full Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={studentName}
+                    onChange={(e) => setStudentName(e.target.value)}
+                    placeholder="e.g., Aarav Sharma"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-900"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Current Class / Target Exam
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={studentClass}
+                    onChange={(e) => setStudentClass(e.target.value)}
+                    placeholder="e.g., Class 10 / NEET 2027 / SSC"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-900"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Select Batch Program
+                  </label>
+                  <select
+                    value={selectedBatch}
+                    onChange={(e) => setSelectedBatch(e.target.value)}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-blue-900"
+                  >
+                    {batches.map((b, idx) => (
+                      <option key={idx} value={b.title}>
+                        {b.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full bg-blue-950 hover:bg-blue-900 text-white font-bold py-3.5 px-5 rounded-xl shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Sparkles className="h-4 w-4 text-amber-400" />
+                  <span>Send Inquiry on WhatsApp</span>
+                </button>
+              </form>
+
+              <p className="text-[11px] text-slate-400 text-center mt-3 flex items-center justify-center gap-1">
+                <ShieldCheck className="h-3.5 w-3.5 text-green-600" /> Direct counseling from {config.name}, {config.city}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Toppers & Results Hall of Fame */}
+      <section id="results" className="reveal-section scroll-mt-24 py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-600 flex items-center gap-1.5">
+              <Trophy className="h-3.5 w-3.5" /> Proven Track Record
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-950 mt-1">
+              Recent Selections & Board Toppers
+            </h2>
+          </div>
+          <p className="text-sm text-slate-500 max-w-md">
+            Consistent results driven by weekly OMR testing and individual doubt resolution in {config.city}.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {toppers.map((t, idx) => (
+            <div
+              key={idx}
+              className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+            >
+              <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                {t.badge}
+              </span>
+              <p className="text-2xl sm:text-3xl font-extrabold text-blue-950 mt-4">{t.score}</p>
+              <p className="text-base font-bold text-slate-900 mt-1">{t.name}</p>
+              <p className="text-xs text-slate-500 font-medium mt-0.5">{t.exam}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. Dynamic Batches & Fee Brochure Grid */}
+      <section id="batches" className="reveal-section scroll-mt-24 py-16 sm:py-20 bg-white border-y border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-600">
+              2026–27 Academic Calendar
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-950 mt-2">
+              Structured Batches at {config.name}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 mt-2">
+              Choose the batch aligned with your target exam and request the fee card on WhatsApp.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
+            {batches.map((batch, idx) => (
+              <div
+                key={idx}
+                className="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-7 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-block text-xs font-bold bg-blue-100 text-blue-950 px-3 py-1 rounded-full">
+                      {batch.tag}
+                    </span>
+                    <span className="text-xs font-bold text-amber-700 bg-amber-100/80 px-2.5 py-1 rounded-full">
+                      {batch.seats}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl font-extrabold text-slate-900 mt-4">{batch.title}</h3>
+                  <p className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mt-2">
+                    <Clock className="h-3.5 w-3.5 text-amber-600" /> {batch.schedule}
+                  </p>
+
+                  <ul className="mt-5 space-y-3 border-t border-slate-200/80 pt-4">
+                    {batch.highlights.map((item, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <button
+                  onClick={() =>
+                    openWhatsApp(
+                      `Hi ${config.name}, please send the fee brochure & demo timing for "${batch.title}" in ${config.city}.`
+                    )
+                  }
+                  className="mt-6 w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-blue-950 text-white text-sm font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <FileText className="h-4 w-4 text-amber-400" />
+                  <span>Get Fee Card on WhatsApp</span>
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. 3-Step Admission Journey */}
+      <section className="reveal-section py-14 sm:py-16 max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="bg-amber-50/80 border border-amber-200/90 rounded-3xl p-6 sm:p-10">
+          <div className="text-center max-w-xl mx-auto mb-8">
+            <h2 className="text-xl sm:text-3xl font-extrabold text-slate-950">
+              How Admission Works at {config.name}
+            </h2>
+            <p className="text-sm text-slate-600 mt-1">Simple, transparent, and parent-friendly process.</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                step: 'STEP 01',
+                title: 'Book 3-Day Free Demo',
+                desc: 'Message us on WhatsApp or visit our center to attend 3 live classes at zero cost.',
+              },
+              {
+                step: 'STEP 02',
+                title: 'Diagnostic & Counseling',
+                desc: 'Quick concept assessment with faculty to identify strengths and scholarship eligibility.',
+              },
+              {
+                step: 'STEP 03',
+                title: 'Batch & Material Kit',
+                desc: 'Join your small batch (max 30 students) and receive complete printed study modules.',
+              },
+            ].map((s, idx) => (
+              <div key={idx} className="bg-white rounded-2xl p-6 border border-amber-200/70 shadow-2xs">
+                <span className="text-xs font-extrabold tracking-widest text-amber-600">{s.step}</span>
+                <h3 className="text-lg font-extrabold text-slate-900 mt-1.5">{s.title}</h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Why Parents Trust Us (Bento Authority Section) */}
+      <section id="why-us" className="reveal-section scroll-mt-24 bg-blue-950 text-white py-16 sm:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl mb-12">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-400">
+              The {config.name} Teaching System
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold mt-2">
+              Why Parents in {config.city} Prefer Small-Batch Coaching
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: Users,
+                title: 'Max 30 Students/Batch',
+                desc: 'Unlike 150-student lecture halls, teachers monitor every student’s classwork personally.',
+              },
+              {
+                icon: BookOpen,
+                title: 'Printed Exam Modules',
+                desc: 'Structured chapter sheets, formula handbooks, and PYQ workbooks included in the course.',
+              },
+              {
+                icon: Award,
+                title: 'Parent WhatsApp Reports',
+                desc: 'Weekly test scores and attendance alerts sent directly to parents’ phones every Monday.',
+              },
+              {
+                icon: ShieldCheck,
+                title: 'Daily Doubt Counters',
+                desc: 'Dedicated post-class doubt clearing so students never carry confusion back home.',
+              },
+            ].map((feat, idx) => {
+              const Icon = feat.icon;
+              return (
+                <div
+                  key={idx}
+                  className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors"
+                >
+                  <div className="h-11 w-11 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center mb-4">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-lg font-bold text-white">{feat.title}</h3>
+                  <p className="text-sm text-slate-300 mt-2 leading-relaxed">{feat.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Verified Reviews + Parent FAQ Accordion */}
+      <section id="faq" className="reveal-section scroll-mt-24 py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid lg:grid-cols-12 gap-10">
+          {/* Left: Student & Parent Reviews */}
+          <div className="lg:col-span-6 space-y-5">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-widest text-amber-600">
+                Google Verified Reviews ({config.rating}★)
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-1">
+                What Students & Parents Say
+              </h2>
+            </div>
+
+            {[
+              {
+                quote: `Best faculty in ${config.city}! Every concept is taught from basics and weekly mock tests removed my exam fear completely.`,
+                author: 'Riya Verma',
+                role: 'Student • 95.4% Scorer',
+              },
+              {
+                quote: `Teachers at ${config.name} personally track homework and share weekly test marks with parents. Worth every rupee.`,
+                author: 'Rajesh Sharma',
+                role: `Parent • ${config.city}`,
+              },
+            ].map((rev, idx) => (
+              <div key={idx} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs">
+                <div className="flex items-center gap-1 text-amber-400 mb-2.5">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-amber-400" />
+                  ))}
+                </div>
+                <p className="text-sm text-slate-700 leading-relaxed">"{rev.quote}"</p>
+                <p className="text-sm font-bold text-slate-900 mt-3">
+                  {rev.author} <span className="text-xs font-normal text-slate-500">• {rev.role}</span>
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Right: Parent FAQ Accordion */}
+          <div className="lg:col-span-6 space-y-4">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-widest text-amber-600">
+                Parent Queries Answered
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-1">
+                Frequently Asked Questions
+              </h2>
+            </div>
+
+            <div className="space-y-3 pt-1">
+              {FAQS.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all"
+                  >
+                    <button
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                      className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-bold text-sm sm:text-base text-slate-900 cursor-pointer"
+                    >
+                      <span>{item.q}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 text-slate-500 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-blue-900' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Interactive Google Map & Campus Visit Hub */}
+      <section id="location" className="reveal-section scroll-mt-24 py-16 bg-slate-900 text-white border-t border-slate-800">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+          {/* Left: Center Details + Direct Call / WhatsApp / Directions Buttons */}
+          <div className="lg:col-span-5 space-y-5">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-400">
+              Visit Our Center
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+              {config.name} — {config.city} Campus
+            </h2>
+
+            <div className="space-y-3 text-sm text-slate-300">
+              <p className="flex items-start gap-2.5">
+                <MapPin className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+                <span>{config.address}</span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Clock className="h-5 w-5 text-amber-400 shrink-0" />
+                <span>Counseling & Demo Hours: Mon – Sun (8:00 AM – 8:00 PM)</span>
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <a
+                href={googleMapsDirectionsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm px-4 py-3.5 rounded-xl transition-colors"
+              >
+                <Navigation className="h-4 w-4" />
+                <span>Get Directions</span>
+              </a>
+
+              <button
+                onClick={handleCall}
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-sm px-4 py-3.5 rounded-xl border border-white/15 transition-colors cursor-pointer"
+              >
+                <Phone className="h-4 w-4 text-amber-400" />
+                <span>Call Center</span>
+              </button>
+
+              <button
+                onClick={() => openWhatsApp()}
+                className="sm:col-span-2 inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold text-sm px-4 py-3.5 rounded-xl transition-colors cursor-pointer"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Chat on WhatsApp to Book Free Demo</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Right: Live Embedded Google Map */}
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl overflow-hidden border border-slate-700 shadow-2xl h-72 sm:h-80 bg-slate-800">
+              <iframe
+                title={`${config.name} Google Map Location`}
+                src={googleMapsEmbedUrl}
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. Sticky 3-Button Mobile Conversion Dock */}
+      <div className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 grid grid-cols-3 gap-2 shadow-2xl">
+        <button
+          onClick={handleCall}
+          className="bg-slate-900 text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5"
+        >
+          <Phone className="h-3.5 w-3.5 text-amber-400" />
+          <span>Call</span>
+        </button>
+
+        <button
+          onClick={() => openWhatsApp()}
+          className="bg-green-600 text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs"
+        >
+          <MessageCircle className="h-3.5 w-3.5" />
+          <span>WhatsApp</span>
+        </button>
+
+        <a
+          href={googleMapsDirectionsUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="bg-amber-500 text-slate-950 font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5"
+        >
+          <Navigation className="h-3.5 w-3.5" />
+          <span>Map</span>
+        </a>
+      </div>
+    </div>
+  );
+}
