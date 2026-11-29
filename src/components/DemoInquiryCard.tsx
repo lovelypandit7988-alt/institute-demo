@@ -62,7 +62,6 @@ export function DemoInquiryCard({
     setSubmittedMessage(message);
     setSubmittedUrl(waUrl);
 
-    // Trigger anchor navigation without window.open popup blocking
     const link = document.createElement('a');
     link.href = waUrl;
     link.target = '_blank';
@@ -86,20 +85,20 @@ export function DemoInquiryCard({
   return (
     <div
       id="book-demo"
-      className="bg-white rounded-2xl border border-slate-200 shadow-lg shadow-slate-900/[0.06] overflow-hidden"
+      className="bg-white rounded-2xl border border-[#E7E1D5] shadow-xl shadow-slate-900/[0.06] overflow-hidden"
     >
-      {/* Saffron Urgency Strip */}
-      <div className="bg-amber-50 border-b border-amber-200/80 px-6 py-3 flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-amber-800 tracking-tight">
+      {/* Warm Coral-Tinted Trial Strip */}
+      <div className="bg-[#FFF7ED] border-b border-orange-200/80 px-6 py-3 flex items-center justify-between gap-2">
+        <span className="text-xs font-semibold text-[#9A3412] tracking-tight">
           Free 3-Day Classroom Trial · Session 2026–27
         </span>
-        <span className="text-xs font-bold text-[#D97706] tabular-nums-strict whitespace-nowrap shrink-0">
+        <span className="text-xs font-bold text-[#C2410C] tabular-nums-strict whitespace-nowrap shrink-0">
           ₹0 Trial Fee
         </span>
       </div>
 
       <div className="p-6 sm:p-7">
-        <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight leading-snug">
+        <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E293B] tracking-tight leading-snug">
           Book 3-Day Free Demo &amp; Get Fee Brochure
         </h2>
         <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
@@ -110,7 +109,7 @@ export function DemoInquiryCard({
           <div>
             <label
               htmlFor="student-name"
-              className="block text-xs font-semibold text-slate-700 mb-1.5"
+              className="block text-xs font-semibold text-[#1E293B] mb-1.5"
             >
               Student Full Name
             </label>
@@ -126,14 +125,14 @@ export function DemoInquiryCard({
                 if (error) setError('');
               }}
               placeholder="e.g., Aarav Sharma"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:border-[#1E3A8A] transition-shadow"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D0C1] bg-[#FDFBF7]/50 text-sm text-[#1E293B] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:border-[#1E3A8A] transition-all"
             />
           </div>
 
           <div>
             <label
               htmlFor="student-class"
-              className="block text-xs font-semibold text-slate-700 mb-1.5"
+              className="block text-xs font-semibold text-[#1E293B] mb-1.5"
             >
               Current Class / Target Exam
             </label>
@@ -148,14 +147,14 @@ export function DemoInquiryCard({
                 if (error) setError('');
               }}
               placeholder="e.g., Class 10 CBSE / JEE 2027 / SSC CGL"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:border-[#1E3A8A] transition-shadow"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D0C1] bg-[#FDFBF7]/50 text-sm text-[#1E293B] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:border-[#1E3A8A] transition-all"
             />
           </div>
 
           <div>
             <label
               htmlFor="batch-program"
-              className="block text-xs font-semibold text-slate-700 mb-1.5"
+              className="block text-xs font-semibold text-[#1E293B] mb-1.5"
             >
               Select Batch Program
             </label>
@@ -164,7 +163,7 @@ export function DemoInquiryCard({
               name="batchProgram"
               value={selectedBatch}
               onChange={(e) => setSelectedBatch(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:border-[#1E3A8A] transition-shadow"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D0C1] bg-[#FDFBF7]/50 text-sm font-medium text-[#1E293B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:border-[#1E3A8A] transition-all"
             >
               {batches.map((batch) => (
                 <option key={batch.id} value={batch.title}>
@@ -185,7 +184,7 @@ export function DemoInquiryCard({
 
           <button
             type="submit"
-            className="w-full min-h-[46px] bg-[#16A34A] hover:bg-green-700 active:scale-[0.99] text-white font-bold text-sm px-5 py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A]"
+            className="w-full min-h-[48px] bg-gradient-to-b from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] active:scale-[0.99] text-white font-bold text-sm px-5 py-3 rounded-xl shadow-md shadow-orange-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="whitespace-nowrap">Send Demo Request on WhatsApp</span>
@@ -196,10 +195,10 @@ export function DemoInquiryCard({
           <div
             role="status"
             aria-live="polite"
-            className="mt-4 rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-2.5"
+            className="mt-4 rounded-xl bg-[#EFF6FF] border border-blue-200 p-3.5 space-y-2.5"
           >
-            <div className="flex items-start gap-2 text-xs text-emerald-900 font-medium">
-              <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="flex items-start gap-2 text-xs text-[#1E293B] font-medium">
+              <CheckCircle2 className="h-4 w-4 text-[#1E3A8A] shrink-0 mt-0.5" aria-hidden="true" />
               <span>
                 Your pre-filled WhatsApp inquiry for <strong>{selectedBatch}</strong> is ready.
               </span>
@@ -209,7 +208,7 @@ export function DemoInquiryCard({
                 href={submittedUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#16A34A] hover:bg-green-700 px-3 py-2 rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#F97316] hover:bg-[#EA580C] px-3 py-2 rounded-lg transition-colors whitespace-nowrap"
               >
                 <span>Open WhatsApp</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -217,11 +216,11 @@ export function DemoInquiryCard({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 px-3 py-2 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E293B] bg-white hover:bg-[#FDFBF7] border border-[#D8D0C1] px-3 py-2 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#16A34A]" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 text-[#1E3A8A]" aria-hidden="true" />
                     <span>Copied</span>
                   </>
                 ) : (
@@ -235,8 +234,8 @@ export function DemoInquiryCard({
           </div>
         )}
 
-        <p className="text-xs text-slate-500 text-center mt-4 flex items-center justify-center gap-1.5">
-          <ShieldCheck className="h-4 w-4 text-[#16A34A] shrink-0" aria-hidden="true" />
+        <p className="text-xs text-slate-600 text-center mt-4 flex items-center justify-center gap-1.5">
+          <ShieldCheck className="h-4 w-4 text-[#1E3A8A] shrink-0" aria-hidden="true" />
           <span>Direct academic counseling from {config.name}, {config.city}</span>
         </p>
       </div>

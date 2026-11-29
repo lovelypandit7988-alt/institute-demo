@@ -4,18 +4,22 @@
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  --color-alabaster: #F8FAFC;
-  --color-academic-navy: #0F172A;
-  --color-royal-indigo: #1E3A8A;
-  --color-warm-saffron: #D97706;
-  --color-whatsapp-emerald: #16A34A;
+  /* Academic Trust Premium Palette: Soft Cream, Slate Charcoal, Royal Navy & Coral-Orange */
+  --color-cream: #FDFBF7;
+  --color-cream-warm: #F5F0E6;
+  --color-cream-border: #E7E1D5;
+  --color-slate-charcoal: #1E293B;
+  --color-royal-navy: #1E3A8A;
+  --color-coral-orange: #F97316;
+  --color-coral-deep: #EA580C;
+  --color-coral-ink: #C2410C;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-alabaster);
-    color: var(--color-academic-navy);
+    background-color: var(--color-cream);
+    color: var(--color-slate-charcoal);
     scroll-behavior: smooth;
   }
 
@@ -24,6 +28,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
+    color: var(--color-slate-charcoal);
     text-wrap: balance;
   }
 

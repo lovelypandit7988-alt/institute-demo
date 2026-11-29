@@ -28,6 +28,7 @@ import {
 } from './data/instituteData';
 import { applyDynamicSeo } from './lib/seo';
 import { DemoInquiryCard } from './components/DemoInquiryCard';
+import { CommunityStatsCounter } from './components/CommunityStatsCounter';
 import { FaqAccordion } from './components/FaqAccordion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -103,27 +104,27 @@ export default function App() {
   return (
     <div
       ref={rootRef}
-      className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-amber-200 selection:text-[#0F172A] pb-[72px] md:pb-0"
+      className="min-h-screen bg-[#FDFBF7] text-[#1E293B] antialiased selection:bg-orange-200 selection:text-[#1E293B] pb-[72px] md:pb-0"
     >
-      {/* SECTION 1A: Top Admission Urgency Bar with Pulsing Live Indicator */}
+      {/* SECTION 1A: Top Admission Urgency Bar — Royal Navy with Pulsing Coral-Orange Indicator */}
       <div
         role="region"
         aria-label="2026–27 Admissions Announcement"
-        className="bg-[#0F172A] text-white text-xs sm:text-[13px] py-2.5 px-4 border-b border-slate-800"
+        className="bg-[#1E3A8A] text-white text-xs sm:text-[13px] py-2.5 px-4 border-b border-blue-900"
       >
         <div className="max-w-6xl mx-auto flex items-center justify-center gap-2.5 flex-wrap text-center">
           <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D97706]" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-300 opacity-80" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F97316]" />
           </span>
-          <span className="font-bold text-amber-400 tracking-wide">
+          <span className="font-bold text-orange-300 tracking-wide">
             Admissions Open 2026–27:
           </span>
-          <span className="text-slate-200">
+          <span className="text-blue-50">
             Book a{' '}
             <a
               href="#book-demo"
-              className="font-semibold text-white underline decoration-[#D97706] underline-offset-2 hover:text-amber-300 transition-colors"
+              className="font-semibold text-white underline decoration-[#F97316] underline-offset-2 hover:text-orange-200 transition-colors"
             >
               3-Day Free Demo Class
             </a>{' '}
@@ -132,8 +133,8 @@ export default function App() {
         </div>
       </div>
 
-      {/* SECTION 1B: Sticky Glass Header */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/90">
+      {/* SECTION 1B: Sticky Glass Header on Soft Cream */}
+      <header className="sticky top-0 z-40 bg-[#FDFBF7]/92 backdrop-blur-md border-b border-[#E7E1D5]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4 lg:gap-8">
           {/* Brand Mark */}
           <a
@@ -141,10 +142,10 @@ export default function App() {
             aria-label={`${config.name} Home`}
             className="flex items-center gap-2.5 min-w-0 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A8A] rounded-lg"
           >
-            <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-[#1E3A8A] text-white flex items-center justify-center shrink-0">
-              <GraduationCap className="h-5 w-5 text-amber-400" aria-hidden="true" />
+            <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-[#1E3A8A] text-white flex items-center justify-center shrink-0 shadow-xs">
+              <GraduationCap className="h-5 w-5 text-orange-300" aria-hidden="true" />
             </div>
-            <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-[#0F172A] truncate max-w-[180px] sm:max-w-[260px]">
+            <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-[#1E293B] truncate max-w-[180px] sm:max-w-[260px]">
               {config.name}
             </span>
           </a>
@@ -192,12 +193,12 @@ export default function App() {
             </a>
           </nav>
 
-          {/* Header Actions: Call Now + WhatsApp Book Demo */}
+          {/* Header Actions: Call Now + Coral-Orange Book Demo CTA */}
           <div className="flex items-center gap-2.5 shrink-0">
             <a
               href={telHref}
               aria-label={`Call ${config.name} at ${config.formattedPhone}`}
-              className="hidden sm:inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0F172A] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl border border-[#D8D0C1] bg-white hover:bg-[#F5F0E6]/60 text-[#1E293B] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
             >
               <Phone className="h-4 w-4 text-[#1E3A8A]" aria-hidden="true" />
               <span>Call Now</span>
@@ -208,7 +209,7 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Book a 3-day free demo at ${config.name} on WhatsApp`}
-              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[#16A34A] hover:bg-green-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A]"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-b from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>Book Demo</span>
@@ -218,22 +219,22 @@ export default function App() {
       </header>
 
       <main id="top">
-        {/* SECTION 2: 2-Column Split Hero */}
+        {/* SECTION 2: 2-Column Split Hero on Luminous Soft Cream */}
         <section
           aria-labelledby="hero-heading"
-          className="relative bg-gradient-to-b from-white via-[#F8FAFC] to-slate-100/70 pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-slate-200"
+          className="relative bg-gradient-to-b from-[#FDFBF7] via-[#FDFBF7] to-[#F5F0E6]/75 pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-[#E7E1D5]"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Hero Left Column */}
             <div className="lg:col-span-7 space-y-6">
               {/* Google Rating Pill */}
-              <div className="hero-animate inline-flex items-center gap-2.5 bg-amber-50 border border-amber-200 px-3.5 py-1.5 rounded-full">
-                <div className="flex items-center gap-0.5 text-[#D97706]" aria-hidden="true">
+              <div className="hero-animate inline-flex items-center gap-2.5 bg-[#FFF7ED] border border-orange-200/90 px-3.5 py-1.5 rounded-full">
+                <div className="flex items-center gap-0.5 text-[#F97316]" aria-hidden="true">
                   {[0, 1, 2, 3, 4].map((star) => (
-                    <Star key={star} className="h-3.5 w-3.5 fill-[#D97706] text-[#D97706]" />
+                    <Star key={star} className="h-3.5 w-3.5 fill-[#F97316] text-[#F97316]" />
                   ))}
                 </div>
-                <span className="text-xs sm:text-sm font-bold text-[#0F172A] tabular-nums-strict">
+                <span className="text-xs sm:text-sm font-bold text-[#1E293B] tabular-nums-strict">
                   {config.rating}/5 Google Rating · {config.reviews} Reviews in {config.city}
                 </span>
               </div>
@@ -241,10 +242,10 @@ export default function App() {
               {/* Single Keyword-Rich H1 */}
               <h1
                 id="hero-heading"
-                className="hero-animate text-[clamp(2rem,3.6vw,3.25rem)] font-extrabold tracking-tight text-[#0F172A] leading-[1.13]"
+                className="hero-animate text-[clamp(2rem,3.6vw,3.25rem)] font-extrabold tracking-tight text-[#1E293B] leading-[1.13]"
               >
                 Result-Oriented{' '}
-                <span className="text-[#1E3A8A] underline decoration-[#D97706]/80 decoration-4 underline-offset-4">
+                <span className="text-[#1E3A8A] underline decoration-[#F97316] decoration-4 underline-offset-4">
                   {config.course}
                 </span>{' '}
                 Coaching in {config.city} at {config.name}
@@ -252,7 +253,7 @@ export default function App() {
 
               <p className="hero-animate text-base sm:text-[17px] text-slate-600 leading-relaxed max-w-2xl">
                 Small classrooms capped at 30 students, printed NCERT &amp; exam workbooks, and weekly OMR mock evaluations. Experience our teaching firsthand with{' '}
-                <strong className="font-semibold text-[#0F172A]">3 Free Trial Classes</strong> before admission.
+                <strong className="font-semibold text-[#1E293B]">3 Free Trial Classes</strong> before admission.
               </p>
 
               {/* Hero Conversion Actions */}
@@ -261,7 +262,7 @@ export default function App() {
                   href={defaultWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#16A34A] hover:bg-green-700 text-white font-bold text-sm sm:text-base shadow-md shadow-green-600/15 transition-all hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A]"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-bold text-sm sm:text-base shadow-md shadow-orange-500/20 transition-all hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
                 >
                   <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
                   <span>Book Free Demo on WhatsApp</span>
@@ -271,23 +272,23 @@ export default function App() {
                   href={telHref}
                   className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-[#1E3A8A] hover:bg-blue-950 text-white font-bold text-sm sm:text-base transition-all hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
                 >
-                  <Phone className="h-4 w-4 text-amber-400 shrink-0" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-orange-300 shrink-0" aria-hidden="true" />
                   <span>Call Counselor</span>
                 </a>
 
                 <a
                   href="#location"
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] font-semibold text-sm sm:text-base border border-slate-300 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-[#F5F0E6]/60 text-[#1E293B] font-semibold text-sm sm:text-base border border-[#D8D0C1] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
                 >
                   <Navigation className="h-4 w-4 text-[#1E3A8A] shrink-0" aria-hidden="true" />
                   <span>Get Directions</span>
                 </a>
               </div>
 
-              {/* 3 Trust Metrics */}
+              {/* 3 Trust Micro-Highlights */}
               <div
                 aria-label="Key academic benchmarks"
-                className="hero-animate grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-slate-200 max-w-xl"
+                className="hero-animate grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-[#E7E1D5] max-w-xl"
               >
                 <div>
                   <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#1E3A8A] tabular-nums-strict">
@@ -327,6 +328,9 @@ export default function App() {
           </div>
         </section>
 
+        {/* Dynamic GSAP 'Happy Students' Community Trust Counter */}
+        <CommunityStatsCounter config={config} />
+
         {/* SECTION 3: Hall of Fame / Top Results 4-Card Achiever Showcase */}
         <section
           id="results"
@@ -335,12 +339,12 @@ export default function App() {
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-[#D97706]">
+              <p className="text-sm font-semibold text-[#C2410C]">
                 Hall of Fame · Verified Academic Results
               </p>
               <h2
                 id="results-heading"
-                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] mt-1.5"
+                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E293B] mt-1.5"
               >
                 Top Results &amp; Rankers at {config.name}, {config.city}
               </h2>
@@ -354,13 +358,13 @@ export default function App() {
             {toppers.map((topper) => (
               <article
                 key={topper.name}
-                className="bg-white rounded-2xl border border-slate-200 p-6 transition-all duration-200 hover:border-slate-300 hover:shadow-md flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-[#E7E1D5] p-6 transition-all duration-200 hover:border-blue-200 hover:shadow-md flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <div
                       aria-hidden="true"
-                      className="h-10 w-10 rounded-xl bg-slate-100 border border-slate-200 text-[#1E3A8A] font-display font-bold text-sm flex items-center justify-center shrink-0"
+                      className="h-10 w-10 rounded-xl bg-[#EFF6FF] border border-blue-200/80 text-[#1E3A8A] font-display font-bold text-sm flex items-center justify-center shrink-0"
                     >
                       {topper.initials}
                     </div>
@@ -372,13 +376,13 @@ export default function App() {
                   <p className="font-display text-3xl font-extrabold text-[#1E3A8A] tracking-tight tabular-nums-strict mt-5">
                     {topper.score}
                   </p>
-                  <h3 className="text-base font-bold text-[#0F172A] mt-1">
+                  <h3 className="text-base font-bold text-[#1E293B] mt-1">
                     {topper.name}
                   </h3>
                   <p className="text-xs text-slate-600 mt-0.5">{topper.exam}</p>
                 </div>
 
-                <p className="mt-4 pt-3.5 border-t border-slate-100 text-xs font-semibold text-[#D97706]">
+                <p className="mt-4 pt-3.5 border-t border-[#F0EAE0] text-xs font-semibold text-[#C2410C]">
                   {topper.recognition}
                 </p>
               </article>
@@ -390,16 +394,16 @@ export default function App() {
         <section
           id="batches"
           aria-labelledby="batches-heading"
-          className="reveal-section scroll-mt-24 py-16 sm:py-20 bg-white border-y border-slate-200"
+          className="reveal-section scroll-mt-24 py-16 sm:py-20 bg-white border-y border-[#E7E1D5]"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="max-w-2xl mb-12">
-              <p className="text-sm font-semibold text-[#D97706]">
+              <p className="text-sm font-semibold text-[#C2410C]">
                 Academic Calendar 2026–27
               </p>
               <h2
                 id="batches-heading"
-                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] mt-1.5"
+                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E293B] mt-1.5"
               >
                 2026–27 {config.course} Batches in {config.city}
               </h2>
@@ -417,7 +421,7 @@ export default function App() {
                 return (
                   <article
                     key={batch.id}
-                    className="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 sm:p-7 hover:bg-white hover:border-slate-300 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+                    className="bg-[#FDFBF7] rounded-2xl border border-[#E7E1D5] p-6 sm:p-7 hover:bg-white hover:border-blue-200 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
                   >
                     <div>
                       {/* Clean Metadata Line + Seat Availability */}
@@ -425,28 +429,28 @@ export default function App() {
                         <span className="font-semibold text-[#1E3A8A]">
                           {batch.tag}
                         </span>
-                        <span className="font-bold text-[#D97706] bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-md tabular-nums-strict whitespace-nowrap shrink-0">
+                        <span className="font-bold text-[#C2410C] bg-[#FFF7ED] border border-orange-200/90 px-2.5 py-0.5 rounded-md tabular-nums-strict whitespace-nowrap shrink-0">
                           {batch.seats}
                         </span>
                       </div>
 
-                      <h3 className="text-xl font-extrabold text-[#0F172A] mt-3.5 leading-snug">
+                      <h3 className="text-xl font-extrabold text-[#1E293B] mt-3.5 leading-snug">
                         {batch.title}
                       </h3>
 
                       <p className="text-xs font-medium text-slate-600 flex items-center gap-1.5 mt-2">
-                        <Clock className="h-3.5 w-3.5 text-[#D97706] shrink-0" aria-hidden="true" />
+                        <Clock className="h-3.5 w-3.5 text-[#F97316] shrink-0" aria-hidden="true" />
                         <span>{batch.schedule}</span>
                       </p>
 
-                      <ul className="mt-5 pt-5 border-t border-slate-200/80 space-y-3">
+                      <ul className="mt-5 pt-5 border-t border-[#E7E1D5] space-y-3">
                         {batch.highlights.map((highlight) => (
                           <li
                             key={highlight}
                             className="flex items-start gap-2.5 text-sm text-slate-700 leading-snug"
                           >
                             <CheckCircle2
-                              className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5"
+                              className="h-4 w-4 text-[#1E3A8A] shrink-0 mt-0.5"
                               aria-hidden="true"
                             />
                             <span>{highlight}</span>
@@ -459,9 +463,9 @@ export default function App() {
                       href={batchWaUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-6 w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#0F172A] hover:bg-[#1E3A8A] text-white text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
+                      className="mt-6 w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#1E3A8A] hover:bg-blue-950 text-white text-sm font-bold transition-colors flex items-center justify-center gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
                     >
-                      <FileText className="h-4 w-4 text-amber-400 shrink-0" aria-hidden="true" />
+                      <FileText className="h-4 w-4 text-orange-300 shrink-0" aria-hidden="true" />
                       <span>Get Fee Card on WhatsApp</span>
                     </a>
                   </article>
@@ -476,15 +480,15 @@ export default function App() {
           aria-labelledby="admission-process-heading"
           className="reveal-section py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6"
         >
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-slate-200">
+          <div className="bg-white rounded-3xl border border-[#E7E1D5] p-6 sm:p-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#E7E1D5]">
               <div>
-                <p className="text-sm font-semibold text-[#D97706]">
+                <p className="text-sm font-semibold text-[#C2410C]">
                   Transparent Enrollment
                 </p>
                 <h2
                   id="admission-process-heading"
-                  className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] mt-1"
+                  className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B] mt-1"
                 >
                   3-Step Admission Process at {config.name}, {config.city}
                 </h2>
@@ -498,7 +502,7 @@ export default function App() {
               </a>
             </div>
 
-            <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 pt-2">
+            <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E7E1D5] pt-2">
               {[
                 {
                   number: '01',
@@ -520,10 +524,10 @@ export default function App() {
                   key={step.number}
                   className="py-6 md:py-4 md:px-6 first:md:pl-0 last:md:pr-0"
                 >
-                  <p className="font-display text-sm font-extrabold text-[#D97706] tabular-nums-strict">
+                  <p className="font-display text-sm font-extrabold text-[#C2410C] tabular-nums-strict">
                     {step.number}.
                   </p>
-                  <h3 className="text-lg font-extrabold text-[#0F172A] mt-2">
+                  <h3 className="text-lg font-extrabold text-[#1E293B] mt-2">
                     {step.title}
                   </h3>
                   <p className="text-sm text-slate-600 mt-2 leading-relaxed">
@@ -535,63 +539,63 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 6: 4-Pillar Bento Grid ("Why Parents in {city} Choose {name}") */}
+        {/* SECTION 6: 4-Pillar Bento Grid ("Why Parents in {city} Choose {name}") — Warm Cream & Royal Navy Accent */}
         <section
           id="why-us"
           aria-labelledby="why-us-heading"
-          className="reveal-section scroll-mt-24 bg-[#0F172A] text-white py-16 sm:py-24"
+          className="reveal-section scroll-mt-24 bg-[#F5F0E6]/75 border-y border-[#E7E1D5] py-16 sm:py-24"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="max-w-2xl mb-12">
-              <p className="text-sm font-semibold text-amber-400">
+              <p className="text-sm font-semibold text-[#C2410C]">
                 The {config.name} Academic System
               </p>
               <h2
                 id="why-us-heading"
-                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mt-1.5"
+                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E293B] mt-1.5"
               >
                 Why Parents in {config.city} Choose {config.name}
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
                 Built around individual student accountability rather than crowded lecture halls.
               </p>
             </div>
 
             {/* Asymmetric 12-Column Bento Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              {/* Pillar 1 — Wide Marquee Card (7 cols) */}
-              <article className="lg:col-span-7 rounded-2xl bg-slate-900/90 border border-slate-800 p-6 sm:p-8 flex flex-col justify-between gap-6">
+              {/* Pillar 1 — Wide Card (7 cols) */}
+              <article className="lg:col-span-7 rounded-2xl bg-white border border-[#E7E1D5] p-6 sm:p-8 flex flex-col justify-between gap-6">
                 <div>
                   <div className="flex items-center justify-between gap-4">
-                    <div className="h-11 w-11 rounded-xl bg-[#1E3A8A]/70 border border-blue-700/50 text-amber-400 flex items-center justify-center">
+                    <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] border border-blue-200/80 text-[#1E3A8A] flex items-center justify-center">
                       <Users className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <span className="text-xs font-semibold text-amber-400 tabular-nums-strict">
+                    <span className="text-xs font-semibold text-[#C2410C] tabular-nums-strict">
                       Strict 30-Seat Cap
                     </span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white mt-5">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#1E293B] mt-5">
                     Small Batch Size (Max 30 Students)
                   </h3>
-                  <p className="text-sm sm:text-[15px] text-slate-300 mt-2.5 leading-relaxed max-w-xl">
+                  <p className="text-sm sm:text-[15px] text-slate-600 mt-2.5 leading-relaxed max-w-xl">
                     Unlike 150-student coaching halls where backbenchers go unnoticed, every faculty member at {config.name} tracks each student’s notebook, homework completion, and concept grip personally.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 pt-5 border-t border-slate-800">
+                <div className="grid grid-cols-2 gap-4 pt-5 border-t border-[#E7E1D5]">
                   <div>
-                    <p className="font-display text-xl sm:text-2xl font-extrabold text-white tabular-nums-strict">
+                    <p className="font-display text-xl sm:text-2xl font-extrabold text-[#1E3A8A] tabular-nums-strict">
                       1 : 30
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-600 mt-0.5">
                       Maximum Teacher-Student Ratio
                     </p>
                   </div>
                   <div>
-                    <p className="font-display text-xl sm:text-2xl font-extrabold text-amber-400 tabular-nums-strict">
+                    <p className="font-display text-xl sm:text-2xl font-extrabold text-[#C2410C] tabular-nums-strict">
                       100%
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-600 mt-0.5">
                       Weekly Copy &amp; Assignment Audits
                     </p>
                   </div>
@@ -599,67 +603,67 @@ export default function App() {
               </article>
 
               {/* Pillar 2 (5 cols) */}
-              <article className="lg:col-span-5 rounded-2xl bg-slate-900/90 border border-slate-800 p-6 sm:p-8 flex flex-col justify-between">
+              <article className="lg:col-span-5 rounded-2xl bg-white border border-[#E7E1D5] p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <div className="h-11 w-11 rounded-xl bg-[#1E3A8A]/70 border border-blue-700/50 text-amber-400 flex items-center justify-center">
+                  <div className="h-11 w-11 rounded-xl bg-[#FFF7ED] border border-orange-200/80 text-[#EA580C] flex items-center justify-center">
                     <BookOpen className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mt-5">
+                  <h3 className="text-xl font-bold text-[#1E293B] mt-5">
                     Printed Study Material
                   </h3>
-                  <p className="text-sm sm:text-[15px] text-slate-300 mt-2.5 leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-slate-600 mt-2.5 leading-relaxed">
                     Structured chapter booklets, formula handbooks, NCERT Exemplar drills, and 10-year PYQ workbooks are included in the batch kit—eliminating random guidebooks.
                   </p>
                 </div>
-                <p className="mt-6 pt-4 border-t border-slate-800 text-xs font-medium text-slate-400">
+                <p className="mt-6 pt-4 border-t border-[#E7E1D5] text-xs font-medium text-slate-500">
                   Updated for 2026–27 NCERT &amp; exam blueprints
                 </p>
               </article>
 
               {/* Pillar 3 (5 cols) */}
-              <article className="lg:col-span-5 rounded-2xl bg-slate-900/90 border border-slate-800 p-6 sm:p-8 flex flex-col justify-between">
+              <article className="lg:col-span-5 rounded-2xl bg-white border border-[#E7E1D5] p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <div className="h-11 w-11 rounded-xl bg-[#1E3A8A]/70 border border-blue-700/50 text-amber-400 flex items-center justify-center">
+                  <div className="h-11 w-11 rounded-xl bg-[#FFF7ED] border border-orange-200/80 text-[#EA580C] flex items-center justify-center">
                     <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mt-5">
+                  <h3 className="text-xl font-bold text-[#1E293B] mt-5">
                     Daily Doubt Counters
                   </h3>
-                  <p className="text-sm sm:text-[15px] text-slate-300 mt-2.5 leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-slate-600 mt-2.5 leading-relaxed">
                     Dedicated post-class faculty desks let students stay back for 1-on-1 numericals and conceptual clearance so confusion never piles up before exams.
                   </p>
                 </div>
-                <p className="mt-6 pt-4 border-t border-slate-800 text-xs font-medium text-slate-400">
+                <p className="mt-6 pt-4 border-t border-[#E7E1D5] text-xs font-medium text-slate-500">
                   Includes 1-on-1 backup classes for missed school-exam days
                 </p>
               </article>
 
-              {/* Pillar 4 — Wide Card (7 cols) */}
-              <article className="lg:col-span-7 rounded-2xl bg-[#1E3A8A]/35 border border-blue-800/60 p-6 sm:p-8 flex flex-col justify-between gap-6">
+              {/* Pillar 4 — Focal Royal Navy Marquee Card (7 cols) */}
+              <article className="lg:col-span-7 rounded-2xl bg-[#1E3A8A] text-white border border-blue-900 p-6 sm:p-8 flex flex-col justify-between gap-6">
                 <div>
                   <div className="flex items-center justify-between gap-4">
-                    <div className="h-11 w-11 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-400 flex items-center justify-center">
+                    <div className="h-11 w-11 rounded-xl bg-white/10 border border-white/20 text-orange-300 flex items-center justify-center">
                       <BellRing className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <span className="text-xs font-semibold text-amber-300">
+                    <span className="text-xs font-semibold text-orange-300">
                       Every Monday on WhatsApp
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white mt-5">
                     Parent Test-Score &amp; Attendance Alerts
                   </h3>
-                  <p className="text-sm sm:text-[15px] text-slate-200 mt-2.5 leading-relaxed max-w-xl">
+                  <p className="text-sm sm:text-[15px] text-blue-100 mt-2.5 leading-relaxed max-w-xl">
                     Parents receive direct weekly WhatsApp scorecards showing chapter-test marks, batch rank progression, absent notifications, and teacher remarks—keeping home and classroom aligned.
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-6 pt-5 border-t border-blue-800/60 text-xs sm:text-sm text-slate-200">
+                <div className="flex flex-wrap items-center gap-6 pt-5 border-t border-blue-800 text-xs sm:text-sm text-blue-50">
                   <span className="inline-flex items-center gap-2 font-medium">
-                    <Award className="h-4 w-4 text-amber-400 shrink-0" aria-hidden="true" />
+                    <Award className="h-4 w-4 text-orange-300 shrink-0" aria-hidden="true" />
                     Weekly OMR &amp; Subjective Tests
                   </span>
                   <span className="inline-flex items-center gap-2 font-medium">
-                    <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                    <ShieldCheck className="h-4 w-4 text-orange-300 shrink-0" aria-hidden="true" />
                     Monthly Parent-Teacher Reviews
                   </span>
                 </div>
@@ -676,27 +680,27 @@ export default function App() {
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-sm font-semibold text-[#D97706]">
+              <p className="text-sm font-semibold text-[#C2410C]">
                 Google Verified Feedback
               </p>
               <h2
                 id="reviews-heading"
-                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] mt-1.5"
+                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E293B] mt-1.5"
               >
                 Verified Parent &amp; Student Reviews in {config.city}
               </h2>
             </div>
 
-            <div className="flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-4 py-2.5 self-start md:self-auto">
-              <div className="flex items-center gap-0.5 text-[#D97706]" aria-hidden="true">
+            <div className="flex items-center gap-3 bg-white border border-[#E7E1D5] rounded-xl px-4 py-2.5 self-start md:self-auto">
+              <div className="flex items-center gap-0.5 text-[#F97316]" aria-hidden="true">
                 {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="h-4 w-4 fill-[#D97706]" />
+                  <Star key={i} className="h-4 w-4 fill-[#F97316]" />
                 ))}
               </div>
-              <span className="text-sm font-bold text-[#0F172A] tabular-nums-strict">
+              <span className="text-sm font-bold text-[#1E293B] tabular-nums-strict">
                 {config.rating} / 5.0
               </span>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-600">
                 ({config.reviews} Reviews)
               </span>
             </div>
@@ -706,16 +710,16 @@ export default function App() {
             {reviews.map((review) => (
               <article
                 key={review.id}
-                className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-[#E7E1D5] p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <div
-                      className="flex items-center gap-0.5 text-[#D97706]"
+                      className="flex items-center gap-0.5 text-[#F97316]"
                       aria-label={`${review.rating} out of 5 stars`}
                     >
                       {Array.from({ length: review.rating }).map((_, idx) => (
-                        <Star key={idx} className="h-4 w-4 fill-[#D97706]" aria-hidden="true" />
+                        <Star key={idx} className="h-4 w-4 fill-[#F97316]" aria-hidden="true" />
                       ))}
                     </div>
                     <span className="text-xs text-slate-500">{review.date}</span>
@@ -726,12 +730,13 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100">
-                  <h3 className="text-sm font-bold text-[#0F172A]">
+                <div className="mt-6 pt-4 border-t border-[#F0EAE0]">
+                  <h3 className="text-sm font-bold text-[#1E293B]">
                     {review.author}
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    {review.role} · <span className="font-semibold text-[#1E3A8A]">{review.outcome}</span>
+                    {review.role} ·{' '}
+                    <span className="font-semibold text-[#1E3A8A]">{review.outcome}</span>
                   </p>
                 </div>
               </article>
@@ -743,16 +748,16 @@ export default function App() {
         <section
           id="faq"
           aria-labelledby="faq-heading"
-          className="reveal-section scroll-mt-24 py-16 sm:py-20 bg-white border-y border-slate-200"
+          className="reveal-section scroll-mt-24 py-16 sm:py-20 bg-white border-y border-[#E7E1D5]"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-sm font-semibold text-[#D97706]">
+              <p className="text-sm font-semibold text-[#C2410C]">
                 Parent Admissions Desk
               </p>
               <h2
                 id="faq-heading"
-                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]"
+                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E293B]"
               >
                 Frequently Asked Questions — {config.name}, {config.city}
               </h2>
@@ -765,14 +770,14 @@ export default function App() {
                   href={defaultWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#16A34A] hover:bg-green-700 text-white text-sm font-bold transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-b from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-sm font-bold shadow-xs transition-colors whitespace-nowrap"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Ask on WhatsApp</span>
                 </a>
                 <a
                   href={telHref}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] text-sm font-semibold transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl border border-[#D8D0C1] bg-[#FDFBF7] hover:bg-[#F5F0E6] text-[#1E293B] text-sm font-semibold transition-colors whitespace-nowrap"
                 >
                   <Phone className="h-4 w-4 text-[#1E3A8A] shrink-0" aria-hidden="true" />
                   <span>{config.formattedPhone}</span>
@@ -786,16 +791,16 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 9: Campus Visit & Directions Hub */}
+        {/* SECTION 9: Campus Visit & Directions Hub — Deep Royal Navy Brand Band */}
         <section
           id="location"
           aria-labelledby="location-heading"
-          className="reveal-section scroll-mt-24 py-16 sm:py-20 bg-[#0F172A] text-white"
+          className="reveal-section scroll-mt-24 py-16 sm:py-20 bg-[#1E3A8A] text-white"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Campus Details & Direct Conversion Buttons */}
             <div className="lg:col-span-5 space-y-5">
-              <p className="text-sm font-semibold text-amber-400">
+              <p className="text-sm font-semibold text-orange-300">
                 Campus Visit &amp; Counseling Desk
               </p>
               <h2
@@ -805,20 +810,20 @@ export default function App() {
                 Visit {config.name} Campus in {config.city}
               </h2>
 
-              <address className="not-italic space-y-3.5 text-sm sm:text-[15px] text-slate-300">
+              <address className="not-italic space-y-3.5 text-sm sm:text-[15px] text-blue-100">
                 <p className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="h-5 w-5 text-orange-300 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{config.address}</span>
                 </p>
                 <p className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 text-amber-400 shrink-0" aria-hidden="true" />
+                  <Clock className="h-5 w-5 text-orange-300 shrink-0" aria-hidden="true" />
                   <span>Visiting &amp; Demo Hours: Mon – Sun, 8:00 AM – 8:00 PM</span>
                 </p>
                 <p className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 text-amber-400 shrink-0" aria-hidden="true" />
+                  <Phone className="h-5 w-5 text-orange-300 shrink-0" aria-hidden="true" />
                   <a
                     href={telHref}
-                    className="hover:text-white underline decoration-slate-600 underline-offset-4 transition-colors tabular-nums-strict"
+                    className="hover:text-white underline decoration-blue-400 underline-offset-4 transition-colors tabular-nums-strict"
                   >
                     {config.formattedPhone}
                   </a>
@@ -830,7 +835,7 @@ export default function App() {
                   href={googleMapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-xl bg-[#D97706] hover:bg-amber-600 text-white font-bold text-sm transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-xl bg-white hover:bg-[#FDFBF7] text-[#1E3A8A] font-bold text-sm transition-colors whitespace-nowrap"
                 >
                   <Navigation className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Get Directions</span>
@@ -838,9 +843,9 @@ export default function App() {
 
                 <a
                   href={telHref}
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/15 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/25 transition-colors whitespace-nowrap"
                 >
-                  <Phone className="h-4 w-4 text-amber-400 shrink-0" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-orange-300 shrink-0" aria-hidden="true" />
                   <span>Call Center</span>
                 </a>
 
@@ -848,7 +853,7 @@ export default function App() {
                   href={defaultWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="sm:col-span-2 inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-xl bg-[#16A34A] hover:bg-green-700 text-white font-bold text-sm transition-colors whitespace-nowrap"
+                  className="sm:col-span-2 inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-xl bg-gradient-to-b from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-bold text-sm shadow-md shadow-blue-950/25 transition-colors whitespace-nowrap"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Chat on WhatsApp</span>
@@ -858,7 +863,7 @@ export default function App() {
 
             {/* Zero-API-Key Lazy-Loaded Google Maps Embed with Explicit CLS Dimensions */}
             <div className="lg:col-span-7">
-              <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-800 h-[320px] sm:h-[360px] w-full">
+              <div className="rounded-2xl overflow-hidden border-2 border-white/20 bg-blue-950/40 h-[320px] sm:h-[360px] w-full shadow-lg">
                 <iframe
                   title={`Google Map location for ${config.name} in ${config.city}`}
                   src={googleMapsEmbedUrl}
@@ -874,29 +879,29 @@ export default function App() {
         </section>
       </main>
 
-      {/* Quiet Semantic Footer */}
-      <footer className="bg-slate-950 text-slate-400 border-t border-slate-800/90 py-8 px-4 sm:px-6">
+      {/* Quiet Semantic Footer on Soft Cream */}
+      <footer className="bg-[#FDFBF7] text-slate-600 border-t border-[#E7E1D5] py-8 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm">
           <div>
-            <p className="font-display font-bold text-white">{config.name}</p>
-            <p className="mt-0.5 text-slate-400">
+            <p className="font-display font-bold text-[#1E293B]">{config.name}</p>
+            <p className="mt-0.5 text-slate-600">
               {config.course} Coaching · {config.city}
             </p>
           </div>
           <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5">
-            <a href="#results" className="hover:text-white transition-colors">
+            <a href="#results" className="hover:text-[#1E3A8A] transition-colors">
               Results
             </a>
-            <a href="#batches" className="hover:text-white transition-colors">
+            <a href="#batches" className="hover:text-[#1E3A8A] transition-colors">
               Batches
             </a>
-            <a href="#why-us" className="hover:text-white transition-colors">
+            <a href="#why-us" className="hover:text-[#1E3A8A] transition-colors">
               Methodology
             </a>
-            <a href="#faq" className="hover:text-white transition-colors">
+            <a href="#faq" className="hover:text-[#1E3A8A] transition-colors">
               FAQs
             </a>
-            <a href="#location" className="hover:text-white transition-colors">
+            <a href="#location" className="hover:text-[#1E3A8A] transition-colors">
               Directions
             </a>
           </nav>
@@ -909,14 +914,14 @@ export default function App() {
       {/* SECTION 10: Sticky 3-Button Mobile Bottom Bar (Call | WhatsApp | Map) */}
       <nav
         aria-label="Mobile quick actions"
-        className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2 grid grid-cols-3 gap-2 shadow-lg"
+        className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-[#FDFBF7]/95 backdrop-blur-md border-t border-[#E7E1D5] px-3 py-2 grid grid-cols-3 gap-2 shadow-lg"
       >
         <a
           href={telHref}
           aria-label={`Call ${config.name}`}
-          className="min-h-[44px] bg-[#0F172A] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 whitespace-nowrap"
+          className="min-h-[44px] bg-[#1E3A8A] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 whitespace-nowrap"
         >
-          <Phone className="h-4 w-4 text-amber-400 shrink-0" aria-hidden="true" />
+          <Phone className="h-4 w-4 text-orange-300 shrink-0" aria-hidden="true" />
           <span>Call</span>
         </a>
 
@@ -925,7 +930,7 @@ export default function App() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Chat on WhatsApp with ${config.name}`}
-          className="min-h-[44px] bg-[#16A34A] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 whitespace-nowrap"
+          className="min-h-[44px] bg-gradient-to-b from-[#F97316] to-[#EA580C] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 whitespace-nowrap"
         >
           <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>WhatsApp</span>
@@ -936,9 +941,9 @@ export default function App() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Get directions to ${config.name}`}
-          className="min-h-[44px] bg-[#D97706] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 whitespace-nowrap"
+          className="min-h-[44px] bg-[#1E293B] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 whitespace-nowrap"
         >
-          <Navigation className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <Navigation className="h-4 w-4 text-orange-300 shrink-0" aria-hidden="true" />
           <span>Map</span>
         </a>
       </nav>

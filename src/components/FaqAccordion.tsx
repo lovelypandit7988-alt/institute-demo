@@ -10,7 +10,7 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
   const [openId, setOpenId] = useState<string>(faqs[0]?.id ?? '');
 
   return (
-    <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white overflow-hidden">
+    <div className="divide-y divide-[#E7E1D5] rounded-2xl border border-[#E7E1D5] bg-white overflow-hidden">
       {faqs.map((item) => {
         const isOpen = openId === item.id;
         const panelId = `${item.id}-panel`;
@@ -25,7 +25,7 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId(isOpen ? '' : item.id)}
-                className="w-full min-h-[56px] px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0F172A] hover:bg-slate-50/80 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#1E3A8A]"
+                className="w-full min-h-[56px] px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#1E293B] hover:bg-[#FDFBF7] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#1E3A8A]"
               >
                 <span className="leading-snug">{item.q}</span>
                 <ChevronDown
